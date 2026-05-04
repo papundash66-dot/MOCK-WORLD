@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOCK WORLD - Odisha's No.1 Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PAGE 1: LOGIN -->
+    <div id="page-login" class="page-container active-page">
+        <div class="login-box">
+            <h2>Welcome to MOCK WORLD</h2>
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="student-name" placeholder="E.g. Papun">
+            </div>
+            <div class="input-group">
+                <label>District</label>
+                <select id="student-district">
+                    <option value="" disabled selected>Select District</option>
+                    <option value="Angul">Angul</option>
+                    <option value="Balasore">Balasore</option>
+                    <option value="Bhadrak">Bhadrak</option>
+                    <option value="Cuttack">Cuttack</option>
+                    <option value="Ganjam">Ganjam</option>
+                    <option value="Khordha">Khordha</option>
+                    <option value="Puri">Puri</option>
+                    <option value="Sambalpur">Sambalpur</option>
+                    <option value="Sundargarh">Sundargarh</option>
+                </select>
+            </div>
+            <button class="btn btn-primary w-100" onclick="goToDashboard()">Login</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: DASHBOARD -->
+    <div id="page-dashboard" class="page-container hidden">
+        <div class="dashboard-hero">
+            <div class="hero-overlay">
+                <header class="main-header transparent">
+                    <div class="logo">MOCK WORLD</div>
+                    <div class="user-info">Welcome, <span id="display-name">Student</span></div>
+                </header>
+                <div class="hero-content">
+                    <h1>ODISHA'S NO.1 PLATFORM FOR MOCK TEST</h1>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Smooth CSS Marquee -->
+        <div class="marquee-container">
+            <div class="marquee-content">
+                Latest Updates: SBI CLERK 2026 NOTIFICATION &nbsp;&nbsp;|&nbsp;&nbsp; IBPS RRB NOTIFICATION &nbsp;&nbsp;|&nbsp;&nbsp; OSSC CGL EXAM DATE (APRIL 20) &nbsp;&nbsp;|&nbsp;&nbsp; OSSC RI AMIN NEW BATCH
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <h3 class="section-title">Exams Covered</h3>
+            <div class="exam-grid">
+                <button class="exam-btn blinking" onclick="goToExamDetails('OSSC CGL')">OSSC CGL</button>
+                <button class="exam-btn blinking" onclick="goToExamDetails('OSSSC RI AMIN')">OSSSC RI AMIN</button>
+                <button class="exam-btn blinking" onclick="goToExamDetails('SBI PO 2026')">SBI PO 2026</button>
+                <button class="exam-btn blinking" onclick="goToExamDetails('IBPS Clerk 2026')">IBPS Clerk 2026</button>
+                <button class="exam-btn blinking" onclick="goToExamDetails('State PCS (OCS)')">State PCS (OCS)</button>
+                <button class="exam-btn blinking" onclick="goToExamDetails('Police SI')">Police SI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: EXAM DETAILS -->
+    <div id="page-exam-details" class="page-container hidden">
+        <header class="main-header border-bottom">
+            <button class="btn btn-outline" onclick="goToDashboard()">← Back</button>
+            <div class="logo">MOCK WORLD</div>
+        </header>
+        <div class="exam-header-info">
+            <h2 id="selected-exam-title">Exam Name</h2>
+            <div class="exam-meta">
+                <span>100 Total Tests</span> | 
+                <span>Correct: +1, Wrong: -0.25</span> | 
+                <span>Time: 90 Mins</span> | 
+                <span>Bilingual</span>
+            </div>
+        </div>
+        <!-- This container is now filled dynamically by Javascript -->
+        <div class="mock-list" id="mock-list-container">
+            <!-- 5 Mock tests will appear here automatically -->
+        </div>
+    </div>
+
+    <!-- PAGE 4: LIVE EXAM -->
+    <div id="page-live-exam" class="page-container hidden layout-no-margin">
+        <header class="exam-header flush-top">
+            <div class="exam-title">MOCK WORLD Live Exam</div>
+            <div class="timers">
+                <span class="indiv-timer">Q. Time: <span id="q-timer">00:00</span></span>
+                <span class="main-timer">Time Left: <span id="main-timer">90:00</span></span>
+            </div>
+        </header>
+
+        <div class="exam-wrapper">
+            <main class="content-area">
+                <div class="section-tabs" id="section-tabs">
+                    <!-- Tabs injected via JS -->
+                </div>
+
+                <div class="question-display">
+                    <div class="question-header">
+                        <h3 id="q-number">Question 1</h3>
+                    </div>
+                    <div class="question-text" id="q-text">Loading question...</div>
+                    <div class="options-container" id="options-container">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <div class="action-buttons border-top">
+                    <div class="left-actions">
+                        <button class="btn btn-mark" onclick="markForReview()">Mark for review & next</button>
+                        <button class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+                    </div>
+                    <div class="right-actions">
+                        <button class="btn btn-primary" onclick="saveAndNext()">Save & Next</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Fixed Right Panel with Toggle -->
+            <aside class="question-panel fixed-panel" id="question-panel">
+                <!-- Toggle Button -->
+                <button class="toggle-panel-btn" id="toggle-panel-btn" onclick="togglePanel()">❯</button>
+                
+                <div class="panel-header">
+                    <div class="avatar-circle" id="avatar-initial">S</div>
+                    <div id="panel-student-name" class="fw-bold">Student Name</div>
+                </div>
+                
+                <div class="legend-grid">
+                    <div class="legend-item"><span class="box answered"></span> Answered</div>
+                    <div class="legend-item"><span class="box not-answered"></span> Skipped/Not Answered</div>
+                    <div class="legend-item"><span class="box marked"></span> Marked for Review</div>
+                    <div class="legend-item"><span class="box not-visited"></span> Not Visited</div>
+                </div>
+
+                <div class="section-label" id="current-section-label">MATH (1-20)</div>
+                
+                <div class="palette-grid" id="palette-grid">
+                    <!-- Buttons injected via JS -->
+                </div>
+
+                <button class="btn btn-submit" onclick="submitExam()">Submit Exam</button>
+            </aside>
+        </div>
+    </div>
+
+    <!-- PAGE 5: RESULT & LEADERBOARD -->
+    <div id="page-result" class="page-container hidden">
+        <header class="main-header border-bottom">
+            <div class="logo">MOCK WORLD</div>
+            <button class="btn btn-primary" onclick="goToDashboard()">Dashboard</button>
+        </header>
+        
+        <div class="result-dashboard">
+            <div id="cutoff-alert" class="alert"></div>
+            
+            <div class="stats-grid">
+                <div class="stat-card"><h3>Score</h3><p id="res-score">0/100</p></div>
+                <div class="stat-card"><h3>Rank</h3><p id="res-rank">Calculating...</p></div>
+                <div class="stat-card"><h3>Accuracy</h3><p id="res-accuracy">0%</p></div>
+                <div class="stat-card green"><h3>Correct</h3><p id="res-correct">0</p></div>
+                <div class="stat-card red"><h3>Incorrect</h3><p id="res-incorrect">0</p></div>
+                <div class="stat-card gray"><h3>Skipped</h3><p id="res-skipped">0</p></div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-outline" onclick="viewAnalysis()">View Analysis</button>
+                <button class="btn btn-primary" onclick="viewSolutions()">View Solutions</button>
+            </div>
+
+            <!-- LEADERBOARD SECTION -->
+            <div class="leaderboard-section">
+                <h3>Top 10 Leaderboard</h3>
+                <div class="analysis-table-container" style="max-width: 600px; margin: 0 auto;">
+                    <table class="analysis-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student Name</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: ANALYSIS -->
+    <div id="page-analysis" class="page-container hidden">
+        <header class="main-header border-bottom">
+            <button class="btn btn-outline" onclick="switchPage('page-result')">← Back to Results</button>
+            <div class="logo">MOCK WORLD Analysis</div>
+            <button class="btn btn-primary" onclick="viewSolutions()">View Solutions</button>
+        </header>
+
+        <div class="result-dashboard">
+            <h2 style="color: #1e3a8a; margin-bottom: 20px;">Sectional Summary</h2>
+            <div class="analysis-table-container">
+                <table class="analysis-table">
+                    <thead>
+                        <tr>
+                            <th>Section Name</th>
+                            <th>Attempted</th>
+                            <th>Correct</th>
+                            <th>Incorrect</th>
+                            <th>Skipped</th>
+                            <th>Accuracy</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analysis-table-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 7: SOLUTIONS -->
+    <div id="page-solutions" class="page-container hidden">
+        <header class="main-header border-bottom">
+            <button class="btn btn-outline" onclick="switchPage('page-result')">← Back to Results</button>
+            <div class="logo">MOCK WORLD Solutions</div>
+            <button class="btn btn-primary" onclick="alert('Downloading PDF...')">Download PDF</button>
+        </header>
+
+        <div class="solutions-container" id="solutions-container">
+            <!-- Solutions injected via JS -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
